@@ -65,4 +65,3 @@ const store = createStore<State>({
 });
 
 export default store;
-export type { State }; 
