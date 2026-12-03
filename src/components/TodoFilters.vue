@@ -51,6 +51,7 @@ export default defineComponent({
 <style scoped>
 .todo-filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 20px;
 }
@@ -75,12 +76,12 @@ export default defineComponent({
 }
 
 .todo-filters__button--active {
-  background-color: #4CAF50;
+  background-color: #166534;
   color: white;
-  border-color: #4CAF50;
+  border-color: #166534;
 }
 
 .todo-filters__button--active:hover {
-  background-color: #45a049;
+  background-color: #14532d;
 }
 </style> 
