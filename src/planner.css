@@ -1,0 +1,228 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #29262b;
+  background: #f7f1e9;
+  color-scheme: light;
+  font-synthesis: none;
+  --planner-paper: #fffdf9;
+  --planner-ink: #29262b;
+  --planner-muted: #645657;
+  --planner-line: #ddcec8;
+  --planner-clay: #883b32;
+  --planner-clay-hover: #6b2b24;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body { margin: 0; line-height: 1.5; }
+button, input { font: inherit; }
+
+.app {
+  width: min(100% - 32px, 740px);
+  margin: 0 auto;
+  padding-block: clamp(28px, 6vw, 70px);
+}
+
+.app h1, .app h2, .app p { margin: 0; }
+
+.planner-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(20px, 4.5vw, 36px);
+  background: linear-gradient(145deg, #563047 12%, #713e49 100%);
+  color: white;
+  border-radius: 24px;
+}
+
+.planner-heading h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 7vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin-block: 8px 12px;
+}
+
+.planner-eyebrow {
+  color: #ffe2d6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.planner-subheading { color: #ffede9; font-size: 0.95rem; }
+
+.planner-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 12vw, 72px);
+  aspect-ratio: 1;
+  border: 1px solid #ffe2d673;
+  border-radius: 22%;
+  color: #ffe4d8;
+  font-size: clamp(20px, 4vw, 39px);
+}
+
+.planner-progress {
+  display: grid;
+  gap: 12px;
+  margin-block: 16px;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid var(--planner-line);
+  border-radius: 16px;
+  background: #f8e9df;
+}
+
+.planner-progress__text {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+
+.planner-progress h2 { font-size: 1rem; }
+.planner-progress p { color: var(--planner-muted); font-size: 0.9rem; }
+.planner-progress strong { color: var(--planner-ink); }
+
+.planner-progress progress {
+  appearance: none;
+  height: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  color: var(--planner-clay);
+  background: #e6cdc0;
+}
+
+.planner-progress progress::-webkit-progress-bar { background: #e6cdc0; }
+.planner-progress progress::-webkit-progress-value { background: var(--planner-clay); }
+.planner-progress progress::-moz-progress-bar { background: var(--planner-clay); }
+
+.planner-workspace {
+  padding: clamp(14px, 3.8vw, 26px);
+  border: 1px solid var(--planner-line);
+  border-radius: 22px;
+  background: var(--planner-paper);
+  box-shadow: 0 8px 25px #633f3710;
+}
+
+.planner-workspace > h2 { font-size: 1.25rem; margin-bottom: 14px; }
+
+.app .todo-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.app .todo-input__field {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid #a68a8a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #fff;
+  color: var(--planner-ink);
+}
+
+.app .todo-input__field::placeholder { color: var(--planner-muted); }
+.app .todo-input__button {
+  min-height: 46px;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--planner-clay);
+  color: #fff;
+  font-weight: 650;
+}
+
+.app .todo-input__button:hover { background: var(--planner-clay-hover); }
+
+.app .todo-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+
+.app .todo-filters__button {
+  background: #fff8f1;
+  border: 1px solid #bca29e;
+  color: #514044;
+  min-height: 42px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.app .todo-filters__button:hover { background: #f5e1d4; }
+.app .todo-filters__button--active,
+.app .todo-filters__button--active:hover {
+  background: #62384c;
+  color: #fff;
+  border-color: #62384c;
+}
+
+.app .todo-list {
+  border: 1px solid var(--planner-line);
+  border-radius: 14px;
+  overflow: visible;
+  background: #fffaf5;
+}
+
+.app .todo-list__empty { padding: 25px 10px; color: var(--planner-muted); }
+
+.app .todo-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 64px;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--planner-line);
+}
+
+.app .todo-item:first-child { border-radius: 14px 14px 0 0; }
+.app .todo-item:last-child { border-bottom: 0; border-radius: 0 0 14px 14px; }
+.app .todo-item:only-child { border-radius: 14px; }
+.app .todo-item:hover, .app .todo-item:focus-within { background: #f9ede4; }
+.app .todo-item__checkbox { width: 22px; height: 22px; margin: 0; accent-color: var(--planner-clay); }
+.app .todo-item__title { color: var(--planner-ink); overflow-wrap: anywhere; }
+.app .todo-item--completed .todo-item__title { color: #615657; }
+
+.app .todo-item__delete {
+  opacity: 1;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  color: #8c352f;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.app .todo-item__delete:hover { background: #f4ded6; color: #6f2924; }
+
+.app :is(input, button):focus-visible {
+  outline: 2px solid #73375a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 370px) {
+  .app { width: calc(100% - 24px); }
+  .planner-mark { display: none; }
+  .app .todo-input__button { padding-inline: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app :is(button, input, .todo-item) { transition: none; }
+}
