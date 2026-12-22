@@ -1,11 +1,11 @@
 <template>
   <div class="todo-list">
     <p v-if="filteredTasks.length === 0" role="status" class="todo-list__empty">Нет задач для выбранного фильтра.</p>
-    <TodoItem
-      v-for="task in filteredTasks"
-      :key="task.id"
-      :task="task"
-    />
+    <ul v-else class="todo-list__items" role="list" aria-label="Задачи">
+      <li v-for="task in filteredTasks" :key="task.id">
+        <TodoItem :task="task" />
+      </li>
+    </ul>
   </div>
 </template>
 
@@ -32,6 +32,12 @@ export default defineComponent({
 </script>
 
 <style scoped>
+.todo-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .todo-list__empty {
   padding: 16px;
   text-align: center;
